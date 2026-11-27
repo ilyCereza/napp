@@ -1,0 +1,7 @@
+{
+  "name": "napp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

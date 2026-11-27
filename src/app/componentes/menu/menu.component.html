@@ -1,0 +1,27 @@
+<main class="relative">
+    <nav class="w-screen bg-base-100 p-0! flex">
+        <button (click)="this.menuVisible = !this.menuVisible;" class="m-0! p-1! size-fit">
+            <img src="assets/svg/menu.svg" class="size-10 ">
+        </button>
+    </nav>
+
+    <div [class]="'z-1000 absolute top-0 left-0 w-full h-screen bg-base-200 transition-all duration-500 ease-in-out ' + (!this.menuVisible ? ' -translate-x-full' : ' translate-x-0')">
+        <button (click)="this.menuVisible = !this.menuVisible;" class="absolute top-0 right-0 m-0! p-0! size-fit">
+            <img src="assets/svg/close.svg" class="size-10 m-2">
+        </button>
+        
+        <ul>
+            <li><a routerLink="/inicio-boyle" routerDirection="forward" (click)="this.menuVisible = false;">boyle</a></li>
+
+            <div class="collapse bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-1" checked="checked" />
+                <div class="collapse-title font-semibold">How do I create an account?</div>
+                <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and follow the registration process.</div>
+            </div>
+
+            <li><a routerLink="/inicio-charles"routerDirection="forward" (click)="this.menuVisible = false;">charles</a></li>
+            <li><a routerLink="/inicio-combinada" routerDirection="forward" (click)="this.menuVisible = false;">combinada</a></li>
+        </ul>
+    </div>
+
+</main>

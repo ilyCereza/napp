@@ -1,0 +1,154 @@
+<!-- <main [class]="'w-screen h-screen relative inline  ' ">
+
+  <div [class]="'w-screen h-full bg-red-500' " >
+    <h2 class="m-0!">1</h2>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
+  
+    <button (click)="mostrarPagina(2)">Siguiente</button>
+  </div>
+
+  <div class="bg-blue-500 w-screen h-full m-0">
+    <h2 class="m-0!">1</h2>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
+
+    <button (click)="mostrarPagina(3)">Siguiente</button>
+    
+  </div>
+
+  <div class="bg-green-500 w-screen h-full m-0">
+    <h2 class="m-0!">1</h2>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
+
+    <button (click)="mostrarPagina(4)">Siguiente</button>
+    
+  </div>  
+
+
+  <div class="bg-indigo-500 w-screen h-full m-0">
+    <h2 class="m-0!">1</h2>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
+
+    <button (click)="mostrarPagina(5)">Siguiente</button>
+    
+  </div> 
+
+
+  <div class="bg-orange-500 w-screen h-full m-0">
+    <h2 class="m-0!">1</h2>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
+
+    <button (click)="mostrarPagina(1)">Primera</button>
+    
+  </div>
+
+</main> -->
+
+
+<div class=" w-screen h-full inline-block overflow-y-hidden mt-0 relative">
+
+  <div [class]='" w-full h-screen trasnform-all duration-200 ease-in-out " + this.margen'>
+
+    <div class="w-full h-full list p-8 items-center justify-center">
+
+      <h1>1</h1>
+
+      <h1>Lorem ipsum</h1>
+
+      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
+
+    </div>
+
+  </div>
+
+  <div class="-500 w-full h-screen">
+
+    <div class="w-full h-full list p-8 items-center justify-center">
+
+      <h1>2</h1>
+
+      <h1>Lorem ipsum</h1>
+
+      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
+
+    </div>
+
+  </div>
+
+  <div class=" w-full h-screen">
+
+    <div class="w-full h-full list p-8 items-center justify-center">
+
+      <h1>3</h1>
+
+      <h1>Lorem ipsum</h1>
+
+      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
+
+    </div>
+  </div>  
+
+  <div class=" w-full h-screen">
+
+    <div class="w-full h-full list p-8 items-center justify-center">
+
+      <h1>4</h1>
+
+      <h1>Lorem ipsum</h1>
+
+      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
+
+    </div>
+
+  </div>  
+
+
+  <div class=" w-full h-screen">
+
+    <div class="w-full h-full list p-8 items-center justify-center">
+
+      <h1>5</h1>
+
+      <h1>Lorem ipsum</h1>
+
+      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
+
+      <button (click)="finalizarBienvenida()" class="btn! bg-base-100! px-2!" routerLink="/inicio" routerDirection="forward">
+      Adelante
+      </button>
+
+
+    </div>
+  </div>  
+
+
+
+  <div class="absolute left-1/2 bottom-8 -translate-x-1/2 flex flex-nowrap gap-5">
+
+    <button (click)="retroceder()" [class]="' w-8 scale-125 -translate-y-1/8 p-1! rounded-full! bg-base-100 ' + (this.indice == 1 ? ' opacity-0 ' : '')" [disabled]="this.indice === 1 ">
+      <img src="assets/svg/back.svg" class="w-6 translate-x-1/8"> 
+    </button>
+    
+    <div class="flex gap-5">
+      <div (click)="mostrarPagina(1)" [class]="'size-5 rounded-full ' + (paginas[0] ? 'bg-white' : 'bg-gray-400')"></div>
+      <div (click)="mostrarPagina(2)" [class]="'size-5 rounded-full ' + (paginas[1] ? 'bg-white' : 'bg-gray-400')"></div>
+      <div (click)="mostrarPagina(3)" [class]="'size-5 rounded-full ' + (paginas[2] ? 'bg-white' : 'bg-gray-400')"></div>
+      <div (click)="mostrarPagina(4)" [class]="'size-5 rounded-full ' + (paginas[3] ? 'bg-white' : 'bg-gray-400')"></div>
+      <div (click)="mostrarPagina(5)" [class]="'size-5 rounded-full ' + (paginas[4] ? 'bg-white' : 'bg-gray-400')"></div>
+    </div>
+
+    <button (click)="avanzar()" [class]="' w-8 scale-125 -translate-y-1/8 p-1! rounded-full! bg-base-100 ' + (this.indice == 5 ? ' opacity-0 ' : '')" [disabled]="this.indice === 5">
+      <img src="assets/svg/forward.svg" class="w-6">
+    </button>
+  </div>
+
+</div>
+
+
+
+
+  <!-- <div [class]="'bg-red-500 w-full h-full m-0' + (!paginas[0] ? ' hidden' : '')" > -->

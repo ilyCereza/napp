@@ -1,6 +1,9 @@
 <div class="w-full h-full overflow-hidden relative bg-base-300 text-base-content">
-  <!-- Barra superior fija para "Omitir" sin invadir la tarjeta -->
-  <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-2.5 pointer-events-none">
+  <!-- Barra superior fija para "Omitir" sin invadir la tarjeta ni la barra de estado -->
+  <div
+    class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-2.5 pointer-events-none"
+    style="padding-top: calc(0.65rem + env(safe-area-inset-top, 0px));"
+  >
     <span class="text-xs font-mono text-base-content/60">{{ indice }} / 5</span>
     @if (indice < 5) {
       <button
@@ -68,7 +71,7 @@
           <ul class="space-y-2.5 text-xs sm:text-sm text-base-content/85">
             <li class="flex items-start gap-2.5 rounded-lg bg-base-200/75 p-3 border border-base-300">
               <span class="badge badge-accent badge-sm font-bold mt-0.5 shrink-0">1</span>
-              <span>Selecciona con un toque la variable a calcular (<strong class="font-mono text-accent">P, V, T</strong> o <strong class="font-mono text-accent">n</strong>).</span>
+              <span>Selecciona con un toque la variable a calcular (<strong class="font-mono text-accent">P, V, T</strong>&nbsp;o&nbsp;<strong class="font-mono text-accent">n</strong>).</span>
             </li>
             <li class="flex items-start gap-2.5 rounded-lg bg-base-200/75 p-3 border border-base-300">
               <span class="badge badge-accent badge-sm font-bold mt-0.5 shrink-0">2</span>
@@ -175,7 +178,10 @@
   </div>
 
   <!-- Barra inferior fija de navegación (conserva tus flechas SVG y 5 indicadores circulares) -->
-  <div class="absolute left-1/2 bottom-5 -translate-x-1/2 flex flex-nowrap items-center gap-4 z-20">
+  <div
+    class="absolute left-1/2 bottom-5 -translate-x-1/2 flex flex-nowrap items-center gap-4 z-20"
+    style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));"
+  >
     <button
       type="button"
       (click)="retroceder()"

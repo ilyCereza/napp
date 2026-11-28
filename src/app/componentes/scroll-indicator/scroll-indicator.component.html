@@ -10,7 +10,10 @@
 
 <!-- Indicador flotante inferior para avisar que hay más contenido abajo -->
 @if (canScrollDown()) {
-  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+  <div
+    class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
+    style="bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));"
+  >
     <button
       type="button"
       (click)="scrollDown()"

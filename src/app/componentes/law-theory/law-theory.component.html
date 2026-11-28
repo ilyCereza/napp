@@ -1,0 +1,49 @@
+<section class="collapse collapse-arrow bg-base-100 border border-primary/25 shadow-sm">
+  <input type="checkbox" aria-label="Desplegar teoría y ejemplo" />
+  <div class="collapse-title flex items-center justify-between gap-2 pr-10 py-3">
+    <div class="flex items-center gap-2">
+      <span class="badge badge-accent badge-sm font-bold">TEORÍA</span>
+      <span class="font-semibold text-sm sm:text-base">Fundamento, aplicaciones y ejemplo</span>
+    </div>
+  </div>
+  <div class="collapse-content space-y-3 text-sm leading-relaxed">
+    <div class="rounded-lg bg-base-200/80 p-3 border border-base-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="text-xs uppercase tracking-wider text-primary font-semibold">Ecuación principal</span>
+        <span class="badge badge-primary badge-outline badge-sm">{{ theory().constantBadge }}</span>
+      </div>
+      <p class="font-mono text-base sm:text-lg font-bold text-accent text-center py-1">
+        {{ theory().formula }}
+      </p>
+    </div>
+
+    <p class="text-base-content/90">{{ theory().explanation }}</p>
+
+    <div>
+      <h4 class="text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+        Aplicaciones prácticas
+      </h4>
+      <ul class="list-disc list-inside space-y-1 text-base-content/85">
+        @for (app of theory().applications; track app) {
+          <li>{{ app }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="rounded-lg bg-base-200 p-3 border border-accent/30 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs uppercase tracking-wider text-accent font-semibold">Ejemplo guiado</span>
+      </div>
+      <p class="text-xs sm:text-sm text-base-content/90 italic">
+        "{{ theory().exampleStatement }}"
+      </p>
+      <button
+        type="button"
+        (click)="onLoadExample()"
+        class="btn btn-accent btn-sm w-full sm:w-auto font-semibold"
+      >
+        Cargar ejemplo y calcular
+      </button>
+    </div>
+  </div>
+</section>

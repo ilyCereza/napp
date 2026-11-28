@@ -1,78 +1,61 @@
 import { Component, inject } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/angular';
-import { Router, RouterLink } from '@angular/router';
 import { NavController } from '@ionic/angular';
-
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonButton, IonHeader, IonToolbar, IonTitle, IonContent, RouterLink],
+  imports: [],
 })
 export class HomePage {
-  private navCtrl = inject(NavController);
+  private readonly navCtrl = inject(NavController);
 
-  constructor() {}
-
-  paginas = [
-    true,
-    false,
-    false,
-    false,
-    false,
-  ]
-
+  paginas = [true, false, false, false, false];
   indice = 1;
+  margen = 'mt-[0vh]';
 
-  margen = " ";
+  mostrarPagina(mostrar: number): void {
+    const paginaValida = Math.min(this.paginas.length, Math.max(1, mostrar));
+    this.indice = paginaValida;
 
-  mostrarPagina(mostrar: number): void{
-
-    for(let i = 0; i < this.paginas.length; i++){
+    for (let i = 0; i < this.paginas.length; i++) {
       this.paginas[i] = false;
     }
+    this.paginas[paginaValida - 1] = true;
 
-    this.paginas[mostrar - 1] = true;
-
-    switch(mostrar){
+    switch (paginaValida) {
       case 1:
-        this.margen = "mt-[0vh]";
+        this.margen = 'mt-[0vh]';
         break;
-
       case 2:
-        this.margen = "mt-[-100vh]";
-        break;        
-
+        this.margen = 'mt-[-100vh]';
+        break;
       case 3:
-        this.margen = "mt-[-200vh]";
-        break;        
-
+        this.margen = 'mt-[-200vh]';
+        break;
       case 4:
-        this.margen = "mt-[-300vh]";
-        break;        
-
+        this.margen = 'mt-[-300vh]';
+        break;
       case 5:
-        this.margen = "mt-[-400vh]";
-        break;        
+        this.margen = 'mt-[-400vh]';
+        break;
     }
-  } 
-
-  avanzar(): void{
-    this.indice++;
-
-    this.mostrarPagina(this.indice);
   }
 
-  retroceder(): void{
-    this.indice--;
-    this.mostrarPagina(this.indice);
+  avanzar(): void {
+    if (this.indice < this.paginas.length) {
+      this.mostrarPagina(this.indice + 1);
+    }
   }
 
-  finalizarBienvenida(): void{
-    localStorage.setItem("bienvenida_vista", 'true');
-
-    this.navCtrl.navigateRoot('/inicio');
+  retroceder(): void {
+    if (this.indice > 1) {
+      this.mostrarPagina(this.indice - 1);
+    }
   }
 
+  finalizarBienvenida(): void {
+    localStorage.setItem('bienvenida_vista', 'true');
+    void this.navCtrl.navigateRoot('/inicio');
+  }
 }

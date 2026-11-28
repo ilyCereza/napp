@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
+import { LAWS_CATALOG } from '../../services/gas-laws.service';
 
 @Component({
   selector: 'app-inicio',
@@ -8,8 +8,7 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./inicio.component.scss'],
   imports: [RouterLink],
 })
-export class InicioComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit() {}
+export class InicioComponent {
+  readonly idealLaws = LAWS_CATALOG.filter((law) => law.id !== 'van');
+  readonly realLaws = LAWS_CATALOG.filter((law) => law.id === 'van');
 }

@@ -1,26 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
-import { MenuComponent } from './componentes/menu/menu.component';
-
-import { inject, signal, computed } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
+import { MenuComponent } from './componentes/menu/menu.component';
+import { SplashScreenComponent } from './componentes/splash-screen/splash-screen.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet, MenuComponent],
+  imports: [IonApp, IonRouterOutlet, MenuComponent, SplashScreenComponent],
 })
 export class AppComponent {
+  private readonly router = inject(Router);
 
-  private router = inject(Router);
+  rutaActual = signal(this.router.url);
+  mostrarSplash = signal(true);
 
-  rutaActual = signal('');
-
-  // Evalúa automáticamente si la ruta actual está en la lista de excluidas
+  // Evalúa automáticamente si la ruta actual está en la lista de excluidas (ignorando query params)
   esRutaOculta = computed(() => {
-    const rutasOcultas = ['/home'];
-    return rutasOcultas.includes(this.rutaActual());
+    const rutasOcultas = ['', '/', '/home'];
+    const rutaBase = this.rutaActual().split('?')[0];
+    return rutasOcultas.includes(rutaBase);
   });
 
   constructor() {
@@ -32,4 +32,7 @@ export class AppComponent {
       });
   }
 
+  onSplashFinished(): void {
+    this.mostrarSplash.set(false);
+  }
 }

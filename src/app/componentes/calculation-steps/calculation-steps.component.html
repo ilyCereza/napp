@@ -1,0 +1,112 @@
+@if (result().ok && result().steps; as steps) {
+  <section class="flex flex-col gap-5">
+    <!-- Tarjeta de Resultado Final -->
+    <div class="card bg-base-100 border-2 border-primary shadow-md">
+      <div class="card-body p-4 sm:p-5 gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs uppercase tracking-widest text-primary font-semibold">
+            Resultado calculado
+          </span>
+          <span class="badge badge-primary badge-sm font-bold">
+            Incógnita: {{ result().unknownKey }}
+          </span>
+        </div>
+        <p class="text-xs text-base-content/75">{{ result().unknownLabel }}</p>
+        <div class="mt-1 py-2 px-3 rounded-lg bg-base-200/90 border border-primary/30 text-center">
+          <p class="text-2xl sm:text-3xl font-bold font-mono text-accent tracking-tight break-all">
+            {{ steps.finalResultDisplay }}
+          </p>
+          @if (steps.baseResultDisplay !== steps.finalResultDisplay) {
+            <p class="text-xs text-base-content/70 mt-1 font-mono">
+              Equivalente en unidad base: {{ steps.baseResultDisplay }}
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Desglose Paso a Paso -->
+    <div class="card bg-base-100 border border-base-300 shadow-sm">
+      <div class="card-body p-4 sm:p-5 space-y-4">
+        <h3 class="text-lg font-bold tracking-wide text-primary uppercase">
+          Procedimiento paso a paso
+        </h3>
+
+        <!-- Paso 1: Datos convertidos -->
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="badge badge-accent badge-sm font-bold">1</span>
+            <h4 class="text-sm font-semibold uppercase tracking-wide">
+              Datos en unidades de cálculo (atm, L, K, mol)
+            </h4>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            @for (item of steps.convertedData; track item.variable) {
+              <div
+                class="flex items-center justify-between gap-2 rounded-lg bg-base-200/80 px-3 py-2 text-xs sm:text-sm border border-base-300"
+              >
+                <span class="font-bold text-primary font-mono">{{ item.variable }}</span>
+                <div class="text-right font-mono">
+                  <span>{{ item.originalDisplay }}</span>
+                  @if (item.wasConverted) {
+                    <span class="text-accent font-semibold"> → {{ item.convertedDisplay }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Paso 2: Fórmula original y despejada -->
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="badge badge-accent badge-sm font-bold">2</span>
+            <h4 class="text-sm font-semibold uppercase tracking-wide">
+              Fórmula original y despeje
+            </h4>
+          </div>
+          <div class="rounded-lg bg-base-200/80 p-3 space-y-2 border border-base-300 font-mono text-xs sm:text-sm">
+            <div>
+              <span class="text-base-content/65 block text-[11px] font-sans uppercase">Original:</span>
+              <span class="text-base-content font-semibold">{{ steps.originalFormula }}</span>
+            </div>
+            <div class="border-t border-base-300 pt-2">
+              <span class="text-primary block text-[11px] font-sans uppercase">Despejada para {{ result().unknownKey }}:</span>
+              <span class="text-accent font-bold">{{ steps.solvedFormula }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Sustitución y resultado -->
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="badge badge-accent badge-sm font-bold">3</span>
+            <h4 class="text-sm font-semibold uppercase tracking-wide">
+              Sustitución y resultado
+            </h4>
+          </div>
+          <div class="rounded-lg bg-base-200/80 p-3 space-y-2 border border-base-300 font-mono text-xs sm:text-sm break-words">
+            <p class="text-base-content/90">{{ steps.substitution }}</p>
+            <p class="text-primary font-semibold border-t border-base-300 pt-2">
+              {{ steps.baseResultDisplay }}
+            </p>
+            @if (steps.baseResultDisplay !== steps.finalResultDisplay) {
+              <p class="text-accent font-bold">
+                Conversión final: {{ steps.finalResultDisplay }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <!-- Notas termodinámicas adicionales -->
+        @if (steps.extraNotes.length > 0) {
+          <div class="rounded-lg bg-info/15 border border-info/35 p-3 space-y-1 text-xs text-base-content/90">
+            @for (note of steps.extraNotes; track note) {
+              <p>• {{ note }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

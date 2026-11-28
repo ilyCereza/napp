@@ -1,27 +1,137 @@
-<main class="relative">
-    <nav class="w-screen bg-base-100 p-0! flex">
-        <button (click)="this.menuVisible = !this.menuVisible;" class="m-0! p-1! size-fit">
-            <img src="assets/svg/menu.svg" class="size-10 ">
-        </button>
-    </nav>
-
-    <div [class]="'z-1000 absolute top-0 left-0 w-full h-screen bg-base-200 transition-all duration-500 ease-in-out ' + (!this.menuVisible ? ' -translate-x-full' : ' translate-x-0')">
-        <button (click)="this.menuVisible = !this.menuVisible;" class="absolute top-0 right-0 m-0! p-0! size-fit">
-            <img src="assets/svg/close.svg" class="size-10 m-2">
-        </button>
-        
-        <ul>
-            <li><a routerLink="/inicio-boyle" routerDirection="forward" (click)="this.menuVisible = false;">boyle</a></li>
-
-            <div class="collapse bg-base-100 border border-base-300">
-                <input type="radio" name="my-accordion-1" checked="checked" />
-                <div class="collapse-title font-semibold">How do I create an account?</div>
-                <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and follow the registration process.</div>
-            </div>
-
-            <li><a routerLink="/inicio-charles"routerDirection="forward" (click)="this.menuVisible = false;">charles</a></li>
-            <li><a routerLink="/inicio-combinada" routerDirection="forward" (click)="this.menuVisible = false;">combinada</a></li>
-        </ul>
+<main class="relative w-full">
+  <!-- Barra superior (respeta bg-base-100 e ícono menu.svg existente) -->
+  <nav class="w-full bg-base-100 px-3 py-1.5 flex items-center justify-between gap-2 border-b border-base-300 shadow-sm">
+    <div class="flex items-center gap-2 min-w-0">
+      <button
+        type="button"
+        (click)="toggleMenu()"
+        aria-label="Abrir menú de navegación"
+        class="btn btn-ghost btn-square btn-sm shrink-0 p-0"
+      >
+        <img src="assets/svg/menu.svg" alt="Menú" class="size-8" />
+      </button>
+      <span class="font-bold tracking-wider uppercase text-base sm:text-lg text-base-content truncate" style="font-family: Oswald;">
+        {{ currentTitle() }}
+      </span>
     </div>
 
+    <a
+      routerLink="/inicio"
+      (click)="closeMenu()"
+      class="btn btn-ghost btn-xs text-primary font-semibold uppercase tracking-wider shrink-0"
+    >
+      Inicio
+    </a>
+  </nav>
+
+  <!-- Fondo oscuro táctil cuando el menú está abierto -->
+  @if (menuVisible) {
+    <div
+      (click)="closeMenu()"
+      class="fixed inset-0 z-999 bg-black/50 backdrop-blur-[1px]"
+      aria-hidden="true"
+    ></div>
+  }
+
+  <!-- Drawer lateral (respeta bg-base-200 e ícono close.svg existente) -->
+  <aside
+    [class]="
+      'z-1000 fixed top-0 left-0 w-4/5 max-w-xs h-screen bg-base-200 text-base-content shadow-2xl border-r border-primary/25 transition-transform duration-300 ease-in-out flex flex-col ' +
+      (!menuVisible ? '-translate-x-full' : 'translate-x-0')
+    "
+    aria-label="Menú principal"
+  >
+    <div class="flex items-center justify-between p-4 bg-base-100 border-b border-base-300">
+      <div>
+        <h2 class="text-xl font-bold uppercase tracking-wider text-primary leading-tight">
+          GasLab
+        </h2>
+        <p class="text-[11px] text-base-content/70">Termodinámica y Gases</p>
+      </div>
+      <button
+        type="button"
+        (click)="closeMenu()"
+        aria-label="Cerrar menú"
+        class="btn btn-ghost btn-square btn-sm p-0!"
+      >
+        <img src="assets/svg/close.svg" alt="Cerrar" class="size-8" />
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3 space-y-3">
+      <a
+        routerLink="/inicio"
+        routerLinkActive="bg-primary text-primary-content font-bold"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+        class="flex items-center justify-between rounded-xl px-4 py-3 bg-base-100 border border-base-300 text-sm font-semibold hover:border-primary transition-colors"
+      >
+        <span>Panel Principal</span>
+        <span class="badge badge-sm badge-outline">6 leyes</span>
+      </a>
+
+      <!-- Acordeón Gases Ideales -->
+      <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+        <input type="checkbox" checked aria-label="Desplegar leyes de gases ideales" />
+        <div class="collapse-title text-xs uppercase tracking-wider font-bold text-primary py-3">
+          Leyes de Gases Ideales
+        </div>
+        <div class="collapse-content px-2 pb-2 space-y-1">
+          @for (law of idealLaws; track law.id) {
+            <a
+              [routerLink]="law.route"
+              routerLinkActive="bg-primary/20 border-primary text-accent font-bold"
+              (click)="closeMenu()"
+              class="block rounded-lg px-3 py-2.5 border border-transparent hover:bg-base-200 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold">{{ law.shortTitle }}</span>
+                <span class="badge badge-xs badge-ghost font-mono">{{ law.constantBadge }}</span>
+              </div>
+              <span class="block text-[11px] font-mono text-base-content/70 mt-0.5">
+                {{ law.formula }}
+              </span>
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- Acordeón Gases Reales -->
+      <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+        <input type="checkbox" checked aria-label="Desplegar leyes de gases reales" />
+        <div class="collapse-title text-xs uppercase tracking-wider font-bold text-accent py-3">
+          Gases Reales
+        </div>
+        <div class="collapse-content px-2 pb-2 space-y-1">
+          @for (law of realLaws; track law.id) {
+            <a
+              [routerLink]="law.route"
+              routerLinkActive="bg-accent/20 border-accent text-accent font-bold"
+              (click)="closeMenu()"
+              class="block rounded-lg px-3 py-2.5 border border-transparent hover:bg-base-200 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold">{{ law.shortTitle }}</span>
+                <span class="badge badge-xs badge-accent badge-outline font-mono">{{ law.constantBadge }}</span>
+              </div>
+              <span class="block text-[11px] font-mono text-base-content/70 mt-0.5">
+                {{ law.formula }}
+              </span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-base-300 bg-base-100/70 text-center">
+      <a
+        routerLink="/home"
+        [queryParams]="{ replay: 'true' }"
+        (click)="closeMenu()"
+        class="text-xs text-base-content/75 hover:text-primary underline"
+      >
+        Ver guía de bienvenida
+      </a>
+    </div>
+  </aside>
 </main>

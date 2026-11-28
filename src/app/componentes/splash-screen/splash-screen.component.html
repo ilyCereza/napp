@@ -1,0 +1,36 @@
+@if (!hidden()) {
+  <div
+    role="status"
+    aria-label="Cargando GasLab"
+    class="fixed inset-0 z-2000 flex flex-col items-center justify-center bg-[#230E51] text-base-content transition-all duration-500 ease-out select-none overflow-hidden"
+    [class.opacity-0]="fadingOut()"
+    [class.scale-105]="fadingOut()"
+    [class.pointer-events-none]="fadingOut()"
+  >
+    <!-- Imagen principal del splash screen -->
+    <div class="relative flex flex-col items-center justify-center w-full h-full max-w-md px-6 py-8">
+      <img
+        src="assets/img/splash-screen.png"
+        alt="GasLab — Leyes de los Gases"
+        class="w-full max-w-[320px] sm:max-w-[360px] max-h-[65vh] object-contain splash-float"
+      />
+
+      <div class="flex flex-col items-center gap-3 mt-2 text-center">
+        <h1 class="text-3xl sm:text-4xl font-bold uppercase tracking-widest text-primary">
+          GasLab
+        </h1>
+        <p class="text-xs sm:text-sm text-base-content/80 tracking-wide">
+          Leyes de los Gases y Termodinámica
+        </p>
+
+        <!-- Barra de carga animada -->
+        <div class="w-44 h-1.5 rounded-full bg-base-200/60 overflow-hidden mt-2">
+          <div class="h-full bg-gradient-to-r from-primary via-accent to-primary splash-bar"></div>
+        </div>
+        <span class="text-[11px] uppercase tracking-widest text-base-content/60 font-mono">
+          Cargando laboratorio...
+        </span>
+      </div>
+    </div>
+  </div>
+}

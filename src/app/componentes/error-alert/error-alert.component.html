@@ -1,0 +1,49 @@
+@if (message(); as msg) {
+  <div
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="error-alert-title"
+    aria-describedby="error-alert-desc"
+    class="fixed inset-0 z-1100 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]"
+    (click)="onClose()"
+  >
+    <div
+      class="card bg-base-100 border-2 border-error shadow-2xl max-w-sm w-full"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="card-body p-5 gap-3.5">
+        <div class="flex items-center gap-3">
+          <div
+            class="size-10 rounded-full bg-error/20 border border-error/50 text-error flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="size-5">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+              />
+            </svg>
+          </div>
+          <h3 id="error-alert-title" class="text-lg font-bold uppercase tracking-wide text-error">
+            {{ title() }}
+          </h3>
+        </div>
+
+        <p id="error-alert-desc" class="text-sm text-base-content/90 leading-relaxed">
+          {{ msg }}
+        </p>
+
+        <div class="flex justify-end pt-1">
+          <button
+            type="button"
+            (click)="onClose()"
+            class="btn btn-error btn-sm w-full sm:w-auto font-bold px-6"
+          >
+            {{ buttonLabel() }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

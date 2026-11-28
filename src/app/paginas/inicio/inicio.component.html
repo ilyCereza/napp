@@ -1,10 +1,93 @@
-<main class="w-full h-full overflow-y-scroll">
-    Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
-Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero atque tempore omnis. Illum consequuntur ipsam error nostrum modi, alias eaque porro animi veniam facere distinctio doloremque iusto quis necessitatibus fugit?
+<main class="w-full h-full overflow-y-auto bg-base-300 text-base-content">
+  <div class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-4 sm:pt-5 pb-16 flex flex-col gap-6">
+    <!-- Hero de bienvenida -->
+    <section class="card bg-base-100 border border-primary/30 shadow-md">
+      <div class="card-body p-4 sm:p-6 gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge badge-primary badge-sm font-bold">FISICOQUÍMICA</span>
+          <span class="badge badge-accent badge-outline badge-sm font-semibold">TERMODINÁMICA</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+          Simulador de Leyes de los Gases
+        </h1>
+        <p class="text-xs sm:text-sm text-base-content/80 leading-relaxed">
+          Calcula incógnitas, convierte unidades automáticamente, analiza el procedimiento paso a paso y visualiza el comportamiento físico de gases ideales y reales.
+        </p>
+      </div>
+    </section>
 
+    <!-- Leyes de los Gases Ideales -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold uppercase tracking-wider text-primary">
+          Leyes de Gases Ideales
+        </h2>
+        <span class="text-xs text-base-content/70">{{ idealLaws.length }} módulos</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        @for (law of idealLaws; track law.id) {
+          <a
+            [routerLink]="law.route"
+            class="card bg-base-100 border border-base-300 hover:border-primary shadow-sm transition-all duration-200 active:scale-[0.99]"
+          >
+            <div class="card-body p-4 gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="badge badge-primary badge-outline badge-sm font-semibold">
+                  {{ law.constantBadge }}
+                </span>
+                <span class="text-xs text-accent font-semibold">Abrir →</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold uppercase tracking-wide text-base-content">
+                {{ law.title }}
+              </h3>
+              <p class="font-mono text-xs sm:text-sm font-bold text-accent bg-base-200/80 rounded-lg px-3 py-1.5 text-center border border-base-300">
+                {{ law.formula }}
+              </p>
+              <p class="text-xs text-base-content/80 leading-relaxed">
+                {{ law.summary }}
+              </p>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Gases Reales -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold uppercase tracking-wider text-accent">
+          Gases Reales
+        </h2>
+        <span class="text-xs text-base-content/70">Método numérico</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        @for (law of realLaws; track law.id) {
+          <a
+            [routerLink]="law.route"
+            class="card bg-base-100 border border-accent/40 hover:border-accent shadow-sm transition-all duration-200 active:scale-[0.99]"
+          >
+            <div class="card-body p-4 sm:p-5 gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="badge badge-accent badge-sm font-bold">
+                  {{ law.constantBadge }} · Newton-Raphson
+                </span>
+                <span class="text-xs text-primary font-semibold">Abrir →</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold uppercase tracking-wide text-base-content">
+                {{ law.title }}
+              </h3>
+              <p class="font-mono text-xs sm:text-sm font-bold text-primary bg-base-200/80 rounded-lg px-3 py-2 text-center border border-base-300 break-words">
+                {{ law.formula }}
+              </p>
+              <p class="text-xs sm:text-sm text-base-content/80 leading-relaxed">
+                {{ law.summary }} Incluye catálogo de gases comunes (CO₂, N₂, O₂, H₂O, NH₃, CH₄, He, etc.), constantes manuales y análisis del factor de compresibilidad Z.
+              </p>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+  </div>
 </main>

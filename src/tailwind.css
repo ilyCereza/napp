@@ -1,7 +1,13 @@
+@import "@ionic/angular/css/core.css" layer(base);
+@import "@ionic/angular/css/normalize.css" layer(base);
+@import "@ionic/angular/css/structure.css" layer(base);
+@import "@ionic/angular/css/display.css" layer(base);
+@import "@ionic/angular/css/palettes/dark.system.css" layer(base);
+
 @import "tailwindcss";
 
- @plugin "daisyui" {
-   themes: smartsword --default;
+@plugin "daisyui" {
+  themes: smartsword --default;
 }
 
 @font-face {
@@ -18,14 +24,20 @@
   font-display: swap;
 }
 
-body{
-    font-family: Manrope;
-}
+@layer base {
+  body {
+    font-family: 'Manrope', sans-serif;
+  }
 
-h1, h2, h3, h4, h5, h6{
-    font-family: Oswald;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Oswald', sans-serif;
+  }
 }
-
 
 @plugin "daisyui/theme" {
   name: "smartsword";

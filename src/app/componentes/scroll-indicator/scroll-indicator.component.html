@@ -1,0 +1,35 @@
+<!-- Barra sutil superior de progreso de scroll -->
+@if (scrollProgress() > 0 || canScrollDown()) {
+  <div class="absolute top-0 left-0 right-0 h-1 bg-base-100/50 z-30 pointer-events-none">
+    <div
+      class="h-full bg-primary transition-all duration-150 ease-out"
+      [style.width.%]="scrollProgress()"
+    ></div>
+  </div>
+}
+
+<!-- Indicador flotante inferior para avisar que hay más contenido abajo -->
+@if (canScrollDown()) {
+  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+    <button
+      type="button"
+      (click)="scrollDown()"
+      aria-label="Desplazar hacia abajo"
+      class="pointer-events-auto flex items-center gap-1.5 rounded-full bg-base-100/95 border border-primary/60 text-primary px-3.5 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-sm hover:bg-primary hover:text-primary-content transition-colors animate-bounce"
+    >
+      <span>{{ label() }}</span>
+      <svg
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="size-4 shrink-0"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </button>
+  </div>
+}

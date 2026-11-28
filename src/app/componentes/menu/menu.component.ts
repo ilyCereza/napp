@@ -1,22 +1,46 @@
-import { Component, OnInit } from '@angular/core';
-import { inject, signal, computed } from '@angular/core';
-import { Router, NavigationEnd, RouterLink } from '@angular/router';
-import { IonRouterOutlet } from '@ionic/angular';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter } from 'rxjs';
+import { LAWS_CATALOG } from '../../services/gas-laws.service';
 
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.scss'],
-  imports: [IonRouterOutlet, RouterLink],
+  imports: [RouterLink, RouterLinkActive],
+  host: { class: 'block w-full shrink-0 z-50' },
 })
-export class MenuComponent implements OnInit {
-  private router = inject(Router);
-  
-  
-  constructor() {}
+export class MenuComponent {
+  private readonly router = inject(Router);
 
-  ngOnInit() {}
+  readonly idealLaws = LAWS_CATALOG.filter((law) => law.id !== 'van');
+  readonly realLaws = LAWS_CATALOG.filter((law) => law.id === 'van');
 
-  menuVisible: boolean = false;
+  menuVisible = false;
+  readonly currentUrl = signal(this.router.url);
 
+  readonly currentTitle = computed(() => {
+    const url = this.currentUrl();
+    const match = LAWS_CATALOG.find((law) => url.startsWith(law.route));
+    if (match) {
+      return match.shortTitle;
+    }
+    return 'Leyes de los Gases';
+  });
+
+  constructor() {
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        this.currentUrl.set(e.urlAfterRedirects);
+      });
+  }
+
+  toggleMenu(): void {
+    this.menuVisible = !this.menuVisible;
+  }
+
+  closeMenu(): void {
+    this.menuVisible = false;
+  }
 }

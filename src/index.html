@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="smartsword">
+<html lang="es" data-theme="smartsword">
   <head>
     <meta charset="utf-8" />
-    <title>Ionic App</title>
+    <title>GasLab — Leyes de los Gases</title>
 
     <base href="/" />
 
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#250E56" />
     <meta
       name="viewport"
       content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -14,14 +15,34 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no" />
 
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/icon/icon-192.png" />
 
     <!-- add to homescreen for ios -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   </head>
 
-  <body class="bg-base-300! p-0!">
-    <app-root class="m-0! p-0! h-fit!"></app-root>
+  <body class="bg-[#230E51] p-0 m-0">
+    <!-- Splash instantáneo previo al arranque de Angular (cero parpadeo blanco) -->
+    <app-root class="block w-full h-full m-0 p-0">
+      <div
+        style="
+          position: fixed;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #230E51;
+        "
+      >
+        <img
+          src="assets/img/splash-screen.png"
+          alt="GasLab"
+          style="width: 80%; max-width: 320px; max-height: 65vh; object-fit: contain"
+        />
+      </div>
+    </app-root>
   </body>
 </html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GasLab</string>
+    <string name="title_activity_main">GasLab</string>
+    <string name="package_name">com.gaslab.app</string>
+    <string name="custom_url_scheme">com.gaslab.app</string>
+</resources>

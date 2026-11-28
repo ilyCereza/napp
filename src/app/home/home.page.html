@@ -1,154 +1,219 @@
-<!-- <main [class]="'w-screen h-screen relative inline  ' ">
-
-  <div [class]="'w-screen h-full bg-red-500' " >
-    <h2 class="m-0!">1</h2>
-
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
-  
-    <button (click)="mostrarPagina(2)">Siguiente</button>
-  </div>
-
-  <div class="bg-blue-500 w-screen h-full m-0">
-    <h2 class="m-0!">1</h2>
-
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
-
-    <button (click)="mostrarPagina(3)">Siguiente</button>
-    
-  </div>
-
-  <div class="bg-green-500 w-screen h-full m-0">
-    <h2 class="m-0!">1</h2>
-
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
-
-    <button (click)="mostrarPagina(4)">Siguiente</button>
-    
-  </div>  
-
-
-  <div class="bg-indigo-500 w-screen h-full m-0">
-    <h2 class="m-0!">1</h2>
-
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
-
-    <button (click)="mostrarPagina(5)">Siguiente</button>
-    
-  </div> 
-
-
-  <div class="bg-orange-500 w-screen h-full m-0">
-    <h2 class="m-0!">1</h2>
-
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi eveniet pariatur accusantium deserunt ad nihil, veniam error facere repellendus perferendis ab cumque dicta beatae nobis numquam, similique unde tempora enim.</p>
-
-    <button (click)="mostrarPagina(1)">Primera</button>
-    
-  </div>
-
-</main> -->
-
-
-<div class=" w-screen h-full inline-block overflow-y-hidden mt-0 relative">
-
-  <div [class]='" w-full h-screen trasnform-all duration-200 ease-in-out " + this.margen'>
-
-    <div class="w-full h-full list p-8 items-center justify-center">
-
-      <h1>1</h1>
-
-      <h1>Lorem ipsum</h1>
-
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
-
-    </div>
-
-  </div>
-
-  <div class="-500 w-full h-screen">
-
-    <div class="w-full h-full list p-8 items-center justify-center">
-
-      <h1>2</h1>
-
-      <h1>Lorem ipsum</h1>
-
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
-
-    </div>
-
-  </div>
-
-  <div class=" w-full h-screen">
-
-    <div class="w-full h-full list p-8 items-center justify-center">
-
-      <h1>3</h1>
-
-      <h1>Lorem ipsum</h1>
-
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
-
-    </div>
-  </div>  
-
-  <div class=" w-full h-screen">
-
-    <div class="w-full h-full list p-8 items-center justify-center">
-
-      <h1>4</h1>
-
-      <h1>Lorem ipsum</h1>
-
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
-
-    </div>
-
-  </div>  
-
-
-  <div class=" w-full h-screen">
-
-    <div class="w-full h-full list p-8 items-center justify-center">
-
-      <h1>5</h1>
-
-      <h1>Lorem ipsum</h1>
-
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Exercitationem in sapiente quibusdam eligendi aspernatur voluptates, tenetur minima. Reiciendis et, illum error voluptate vitae fugit a fugiat eius ab, eum iure.</p>
-
-      <button (click)="finalizarBienvenida()" class="btn! bg-base-100! px-2!" routerLink="/inicio" routerDirection="forward">
-      Adelante
+<div class="w-full h-full overflow-hidden relative bg-base-300 text-base-content">
+  <!-- Barra superior fija para "Omitir" sin invadir la tarjeta -->
+  <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-2.5 pointer-events-none">
+    <span class="text-xs font-mono text-base-content/60">{{ indice }} / 5</span>
+    @if (indice < 5) {
+      <button
+        type="button"
+        (click)="finalizarBienvenida()"
+        class="btn btn-ghost btn-xs sm:btn-sm text-base-content/80 hover:text-primary font-semibold pointer-events-auto"
+      >
+        Omitir →
       </button>
-
-
-    </div>
-  </div>  
-
-
-
-  <div class="absolute left-1/2 bottom-8 -translate-x-1/2 flex flex-nowrap gap-5">
-
-    <button (click)="retroceder()" [class]="' w-8 scale-125 -translate-y-1/8 p-1! rounded-full! bg-base-100 ' + (this.indice == 1 ? ' opacity-0 ' : '')" [disabled]="this.indice === 1 ">
-      <img src="assets/svg/back.svg" class="w-6 translate-x-1/8"> 
-    </button>
-    
-    <div class="flex gap-5">
-      <div (click)="mostrarPagina(1)" [class]="'size-5 rounded-full ' + (paginas[0] ? 'bg-white' : 'bg-gray-400')"></div>
-      <div (click)="mostrarPagina(2)" [class]="'size-5 rounded-full ' + (paginas[1] ? 'bg-white' : 'bg-gray-400')"></div>
-      <div (click)="mostrarPagina(3)" [class]="'size-5 rounded-full ' + (paginas[2] ? 'bg-white' : 'bg-gray-400')"></div>
-      <div (click)="mostrarPagina(4)" [class]="'size-5 rounded-full ' + (paginas[3] ? 'bg-white' : 'bg-gray-400')"></div>
-      <div (click)="mostrarPagina(5)" [class]="'size-5 rounded-full ' + (paginas[4] ? 'bg-white' : 'bg-gray-400')"></div>
-    </div>
-
-    <button (click)="avanzar()" [class]="' w-8 scale-125 -translate-y-1/8 p-1! rounded-full! bg-base-100 ' + (this.indice == 5 ? ' opacity-0 ' : '')" [disabled]="this.indice === 5">
-      <img src="assets/svg/forward.svg" class="w-6">
-    </button>
+    }
   </div>
 
+  <!-- Carrusel vertical responsivo (se adapta a cualquier altura de dispositivo) -->
+  <div
+    class="w-full h-full transition-transform duration-300 ease-in-out"
+    [style.transform]="'translateY(-' + (indice - 1) * 100 + '%)'"
+  >
+    <!-- Diapositiva 1: Bienvenida -->
+    <section class="w-full h-full flex items-center justify-center px-4 pt-12 pb-20 overflow-y-auto">
+      <div class="card bg-base-100 border border-primary/30 shadow-xl max-w-md w-full my-auto">
+        <div class="card-body p-5 sm:p-6 gap-3.5 text-center">
+          <div class="flex flex-wrap justify-center gap-2">
+            <span class="badge badge-primary badge-sm font-bold">PASO 1 DE 5</span>
+            <span class="badge badge-accent badge-outline badge-sm font-semibold">TERMODINÁMICA</span>
+          </div>
+
+          <div class="mx-auto size-14 sm:size-16 rounded-2xl bg-base-200 border border-primary/40 flex items-center justify-center">
+            <span class="font-mono text-xl sm:text-2xl font-bold text-primary">PV</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+            Bienvenido a GasLab
+          </h1>
+
+          <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+            Tu calculadora y simulador móvil para resolver y analizar problemas de las
+            <strong class="text-primary">leyes de los gases ideales y gases reales</strong>.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] sm:text-xs font-mono">
+            <div class="rounded-lg bg-base-200/80 py-2 px-2 border border-base-300">Boyle · Charles</div>
+            <div class="rounded-lg bg-base-200/80 py-2 px-2 border border-base-300">Gay-Lussac · Comb.</div>
+            <div class="rounded-lg bg-base-200/80 py-2 px-2 border border-base-300">Gases Ideales</div>
+            <div class="rounded-lg bg-base-200/80 py-2 px-2 border border-accent/40 text-accent font-semibold">Van der Waals</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 2: Selección de ley e incógnita -->
+    <section class="w-full h-full flex items-center justify-center px-4 pt-12 pb-20 overflow-y-auto">
+      <div class="card bg-base-100 border border-primary/30 shadow-xl max-w-md w-full my-auto">
+        <div class="card-body p-5 sm:p-6 gap-3.5">
+          <span class="badge badge-primary badge-sm font-bold self-start">PASO 2 DE 5</span>
+
+          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+            Elige la ley y tu incógnita
+          </h2>
+
+          <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+            Desde el <strong class="text-primary">Panel Principal</strong> o el
+            <strong class="text-primary">menú lateral (☰)</strong> accede a cualquiera de los 6 módulos.
+          </p>
+
+          <ul class="space-y-2.5 text-xs sm:text-sm text-base-content/85">
+            <li class="flex items-start gap-2.5 rounded-lg bg-base-200/75 p-3 border border-base-300">
+              <span class="badge badge-accent badge-sm font-bold mt-0.5 shrink-0">1</span>
+              <span>Selecciona con un toque la variable a calcular (<strong class="font-mono text-accent">P, V, T</strong> o <strong class="font-mono text-accent">n</strong>).</span>
+            </li>
+            <li class="flex items-start gap-2.5 rounded-lg bg-base-200/75 p-3 border border-base-300">
+              <span class="badge badge-accent badge-sm font-bold mt-0.5 shrink-0">2</span>
+              <span>Ese campo se bloqueará como <strong>INCÓGNITA</strong> mientras ingresas los demás valores conocidos.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 3: Conversión automática de unidades -->
+    <section class="w-full h-full flex items-center justify-center px-4 pt-12 pb-20 overflow-y-auto">
+      <div class="card bg-base-100 border border-primary/30 shadow-xl max-w-md w-full my-auto">
+        <div class="card-body p-5 sm:p-6 gap-3.5">
+          <span class="badge badge-primary badge-sm font-bold self-start">PASO 3 DE 5</span>
+
+          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+            Conversión automática de unidades
+          </h2>
+
+          <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+            Ingresa tus datos en las unidades de tu problema; GasLab convierte todo automáticamente al sistema base (<span class="font-mono text-primary">atm, L, K, mol</span>) antes de calcular.
+          </p>
+
+          <div class="space-y-2 text-[11px] sm:text-xs font-mono">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 rounded-lg bg-base-200/75 px-3 py-2 border border-base-300">
+              <span class="text-primary font-bold shrink-0">Presión</span>
+              <span class="text-base-content/90">atm · kPa · Pa · mmHg · bar · psi</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 rounded-lg bg-base-200/75 px-3 py-2 border border-base-300">
+              <span class="text-primary font-bold shrink-0">Volumen</span>
+              <span class="text-base-content/90">L · mL · m³</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 rounded-lg bg-base-200/75 px-3 py-2 border border-base-300">
+              <span class="text-primary font-bold shrink-0">Temperatura</span>
+              <span class="text-base-content/90">K · °C · °F (valida &gt; 0 K)</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] sm:text-xs text-accent leading-relaxed">
+            Tip: incluso después de calcular, cambia la unidad de la incógnita para convertir el resultado al instante.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 4: Procedimiento, Teoría y Gases Reales -->
+    <section class="w-full h-full flex items-center justify-center px-4 pt-12 pb-20 overflow-y-auto">
+      <div class="card bg-base-100 border border-primary/30 shadow-xl max-w-md w-full my-auto">
+        <div class="card-body p-5 sm:p-6 gap-3.5">
+          <span class="badge badge-primary badge-sm font-bold self-start">PASO 4 DE 5</span>
+
+          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+            Paso a paso y Gases Reales
+          </h2>
+
+          <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+            Cada cálculo incluye el <strong class="text-primary">desglose completo en 3 pasos</strong>: conversión de datos, despeje de la ecuación y sustitución con unidades.
+          </p>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-base-content/85">
+            <div class="rounded-lg bg-base-200/75 p-3 border border-base-300">
+              <strong class="text-accent block mb-0.5">Teoría y Ejemplos guiados</strong>
+              Despliega la tarjeta de teoría en cualquier ley y toca <em>"Cargar ejemplo"</em> para probar un caso resuelto al instante.
+            </div>
+            <div class="rounded-lg bg-base-200/75 p-3 border border-accent/35">
+              <strong class="text-primary block mb-0.5">Van der Waals + Newton-Raphson</strong>
+              Elige gases comunes (CO₂, N₂, H₂O, NH₃…) o ingresa <em>a</em> y <em>b</em> manualmente para resolver volumen y analizar el factor de compresibilidad <strong>Z</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diapositiva 5: Simulación y CTA final -->
+    <section class="w-full h-full flex items-center justify-center px-4 pt-12 pb-20 overflow-y-auto">
+      <div class="card bg-base-100 border border-accent/40 shadow-xl max-w-md w-full my-auto">
+        <div class="card-body p-5 sm:p-6 gap-3.5 text-center">
+          <span class="badge badge-accent badge-sm font-bold mx-auto">PASO 5 DE 5 · ¡LISTO!</span>
+
+          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-base-content">
+            Simula y visualiza el gas
+          </h2>
+
+          <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+            Observa cómo reacciona el sistema en el <strong class="text-primary">simulador interactivo</strong>: pistón móvil, partículas térmicas, manómetro y termómetro.
+          </p>
+
+          <div class="rounded-lg bg-base-200/80 p-3 border border-base-300 text-xs text-base-content/85 text-left space-y-1.5">
+            <p>• Alterna entre <strong>Estado 1</strong> y <strong>Estado 2</strong> en Boyle, Charles, Gay-Lussac y Combinada.</p>
+            <p>• Compara <strong>Gas Real vs. Gas Ideal</strong> en Van der Waals.</p>
+          </div>
+
+          <button
+            type="button"
+            (click)="finalizarBienvenida()"
+            class="btn btn-primary btn-md w-full font-bold tracking-wide uppercase mt-1"
+          >
+            Comenzar a calcular
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barra inferior fija de navegación (conserva tus flechas SVG y 5 indicadores circulares) -->
+  <div class="absolute left-1/2 bottom-5 -translate-x-1/2 flex flex-nowrap items-center gap-4 z-20">
+    <button
+      type="button"
+      (click)="retroceder()"
+      aria-label="Diapositiva anterior"
+      [class]="
+        'size-10 flex items-center justify-center rounded-full bg-base-100 border border-primary/35 shadow-sm transition-opacity ' +
+        (indice === 1 ? 'opacity-0 pointer-events-none' : 'opacity-100')
+      "
+      [disabled]="indice === 1"
+    >
+      <img src="assets/svg/back.svg" alt="Anterior" class="w-5" />
+    </button>
+
+    <div class="flex items-center gap-2.5">
+      @for (activa of paginas; track $index) {
+        <button
+          type="button"
+          (click)="mostrarPagina($index + 1)"
+          [attr.aria-label]="'Ir al paso ' + ($index + 1)"
+          [class]="
+            'h-2.5 rounded-full transition-all duration-200 ' +
+            (activa ? 'w-7 bg-accent' : 'w-2.5 bg-base-content/40 hover:bg-base-content/70')
+          "
+        ></button>
+      }
+    </div>
+
+    <button
+      type="button"
+      (click)="avanzar()"
+      aria-label="Siguiente diapositiva"
+      [class]="
+        'size-10 flex items-center justify-center rounded-full bg-base-100 border border-primary/35 shadow-sm transition-opacity ' +
+        (indice === 5 ? 'opacity-0 pointer-events-none' : 'opacity-100')
+      "
+      [disabled]="indice === 5"
+    >
+      <img src="assets/svg/forward.svg" alt="Siguiente" class="w-5" />
+    </button>
+  </div>
 </div>
-
-
-
-
-  <!-- <div [class]="'bg-red-500 w-full h-full m-0' + (!paginas[0] ? ' hidden' : '')" > -->

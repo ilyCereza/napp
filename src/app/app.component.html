@@ -1,12 +1,13 @@
-
-<ion-app class="p-0! m-0!">
-
-  @if (!esRutaOculta()) {
-    <app-menu class=""></app-menu>  
+<ion-app class="flex flex-col w-full h-full overflow-hidden p-0 m-0">
+  @if (mostrarSplash()) {
+    <app-splash-screen (finished)="onSplashFinished()"></app-splash-screen>
   }
 
+  @if (!esRutaOculta()) {
+    <app-menu class="block shrink-0 z-50"></app-menu>
+  }
 
-  <ion-router-outlet class="w-full h-full relative!"></ion-router-outlet>
-
-
+  <div class="relative flex-1 min-h-0 w-full overflow-hidden">
+    <ion-router-outlet></ion-router-outlet>
+  </div>
 </ion-app>

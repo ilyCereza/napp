@@ -1,1 +1,440 @@
-<p>inicio-van works!</p>
+<div class="relative w-full h-full overflow-hidden bg-base-300 text-base-content">
+  <main #scrollContainer class="w-full h-full overflow-y-auto">
+    <div class="max-w-2xl mx-auto px-3.5 sm:px-5 pt-4 sm:pt-5 pb-20 flex flex-col gap-5 sm:gap-6">
+      <!-- Encabezado -->
+      <header class="card bg-base-100 border border-primary/25 shadow-sm">
+        <div class="card-body p-4 sm:p-5 gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="badge badge-accent badge-sm font-semibold">{{ theory.constantBadge }}</span>
+            <span class="font-mono text-[11px] sm:text-sm text-primary font-bold break-words">{{ theory.formula }}</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wide uppercase text-base-content">
+            {{ theory.title }}
+          </h1>
+          <p class="text-xs sm:text-sm text-base-content/80 leading-relaxed">{{ theory.summary }}</p>
+        </div>
+      </header>
+
+      <app-law-theory [theory]="theory" (loadExample)="loadExample()" />
+
+      <!-- Paso 1: Selección de gas real y constantes a, b -->
+      <section class="card bg-base-100 border border-primary/30 shadow-sm">
+        <div class="card-body p-4 sm:p-5 gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 pb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="badge badge-primary badge-sm font-bold">PASO 1</span>
+              <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-primary">
+                Gas real y constantes (a, b)
+              </h2>
+            </div>
+            @if (constantsMissing > 0) {
+              <span class="badge badge-warning badge-outline badge-xs font-semibold">Faltan constantes</span>
+            } @else {
+              <span class="badge badge-success badge-outline badge-xs font-semibold">✓ Listo</span>
+            }
+          </div>
+          <p class="text-xs text-base-content/75 -mt-2">
+            Elige un gas común de la lista o ingresa manualmente las constantes <strong>a</strong> y <strong>b</strong>.
+          </p>
+
+          <div>
+            <label for="vdw-gas-select" class="text-xs font-semibold block mb-1.5">
+              Catálogo de gases reales
+            </label>
+            <select
+              id="vdw-gas-select"
+              class="select select-sm select-bordered w-full bg-base-200 font-medium text-xs sm:text-sm"
+              [ngModel]="selectedGasId()"
+              (ngModelChange)="onGasPresetChange($event)"
+            >
+              @for (gas of gasesCatalog; track gas.id) {
+                <option [value]="gas.id">
+                  {{ gas.formula }} — {{ gas.name }} (a={{ gas.a }}, b={{ gas.b }})
+                </option>
+              }
+              <option value="custom">Personalizado (ingresar a y b manualmente)</option>
+            </select>
+            @if (selectedGasInfo(); as gas) {
+              <p class="text-xs text-base-content/75 mt-1.5 leading-relaxed">{{ gas.description }}</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              class="rounded-lg p-3 border transition-colors"
+              [class.bg-error/15]="isFieldInvalid('a')"
+              [class.border-error]="isFieldInvalid('a')"
+              [class.bg-base-200/70]="!isFieldInvalid('a')"
+              [class.border-base-300]="!isFieldInvalid('a')"
+            >
+              <label for="vdw-a" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                <span>Constante de atracción (a)</span>
+                @if (isFieldInvalid('a')) {
+                  <span class="badge badge-error badge-xs font-bold shrink-0">
+                    {{ constantA === null ? 'FALTANTE' : 'REVISAR' }}
+                  </span>
+                } @else {
+                  <span class="font-mono text-[11px] text-primary shrink-0">L²·atm/mol²</span>
+                }
+              </label>
+              <input
+                id="vdw-a"
+                type="number"
+                step="any"
+                min="0"
+                inputmode="decimal"
+                class="input input-sm input-bordered w-full bg-base-100 font-mono"
+                [class.input-error]="isFieldInvalid('a')"
+                placeholder="Ej. 3.592"
+                [(ngModel)]="constantA"
+                (ngModelChange)="onManualConstantChange('a')"
+              />
+              @if (isFieldInvalid('a')) {
+                <p class="text-[11px] text-error font-semibold mt-1.5">
+                  {{ constantA === null ? 'Dato faltante: ingresa la constante a.' : 'Debe ser mayor o igual a 0.' }}
+                </p>
+              }
+            </div>
+
+            <div
+              class="rounded-lg p-3 border transition-colors"
+              [class.bg-error/15]="isFieldInvalid('b')"
+              [class.border-error]="isFieldInvalid('b')"
+              [class.bg-base-200/70]="!isFieldInvalid('b')"
+              [class.border-base-300]="!isFieldInvalid('b')"
+            >
+              <label for="vdw-b" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                <span>Covolumen molecular (b)</span>
+                @if (isFieldInvalid('b')) {
+                  <span class="badge badge-error badge-xs font-bold shrink-0">
+                    {{ constantB === null ? 'FALTANTE' : 'REVISAR' }}
+                  </span>
+                } @else {
+                  <span class="font-mono text-[11px] text-primary shrink-0">L/mol</span>
+                }
+              </label>
+              <input
+                id="vdw-b"
+                type="number"
+                step="any"
+                min="0"
+                inputmode="decimal"
+                class="input input-sm input-bordered w-full bg-base-100 font-mono"
+                [class.input-error]="isFieldInvalid('b')"
+                placeholder="Ej. 0.04267"
+                [(ngModel)]="constantB"
+                (ngModelChange)="onManualConstantChange('b')"
+              />
+              @if (isFieldInvalid('b')) {
+                <p class="text-[11px] text-error font-semibold mt-1.5">
+                  {{ constantB === null ? 'Dato faltante: ingresa la constante b.' : 'Debe ser mayor o igual a 0.' }}
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 2 y Paso 3: Incógnita y variables termodinámicas -->
+      <section class="card bg-base-100 border border-base-300 shadow-sm">
+        <div class="card-body p-4 sm:p-5 gap-5">
+          <!-- Paso 2: Incógnita -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="badge badge-primary badge-sm font-bold">PASO 2</span>
+              <span class="text-xs sm:text-sm uppercase tracking-wider text-primary font-bold">
+                Elige la variable a calcular
+              </span>
+            </div>
+            <p class="text-xs text-base-content/75">
+              Toca la incógnita que deseas despejar (P, V, n o T).
+            </p>
+            <div class="grid grid-cols-4 gap-2 pt-0.5">
+              @for (opt of unknownOptions; track opt.key) {
+                <button
+                  type="button"
+                  (click)="selectUnknown(opt.key)"
+                  class="btn btn-sm font-mono font-bold"
+                  [class.btn-accent]="unknown() === opt.key"
+                  [class.btn-outline]="unknown() !== opt.key"
+                >
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+            @if (unknown() === 'V' || unknown() === 'n') {
+              <p class="text-xs text-accent mt-1 leading-relaxed">
+                • Al despejar {{ unknown() }} en Van der Waals se obtiene una ecuación cúbica resuelta automáticamente por el método numérico de <strong>Newton-Raphson</strong>.
+              </p>
+            }
+          </div>
+
+          <!-- Paso 3: Llenar datos -->
+          <div class="flex flex-col gap-3 pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 pb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-accent badge-sm font-bold">PASO 3</span>
+                <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-primary">
+                  Datos termodinámicos
+                </h2>
+              </div>
+              @if (missingFieldsCount > 0) {
+                <span class="badge badge-warning badge-outline badge-xs font-semibold">
+                  {{ missingFieldsCount === 1 ? 'Falta 1 dato' : 'Faltan ' + missingFieldsCount + ' datos' }}
+                </span>
+              } @else {
+                <span class="badge badge-success badge-outline badge-xs font-semibold">✓ Listo para calcular</span>
+              }
+            </div>
+            <p class="text-xs text-base-content/75 -mt-1">
+              Llena todos los datos conocidos con sus unidades (excepto la incógnita) y presiona Calcular.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Presión P -->
+              <div
+                class="rounded-lg p-3 border transition-colors"
+                [class.bg-error/15]="isFieldInvalid('P')"
+                [class.border-error]="isFieldInvalid('P')"
+                [class.bg-accent/10]="!isFieldInvalid('P') && unknown() === 'P'"
+                [class.border-accent]="!isFieldInvalid('P') && unknown() === 'P'"
+                [class.bg-base-200/70]="!isFieldInvalid('P') && unknown() !== 'P'"
+                [class.border-base-300]="!isFieldInvalid('P') && unknown() !== 'P'"
+              >
+                <label for="vdw-p" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                  <span>Presión (P)</span>
+                  @if (unknown() === 'P') {
+                    <span class="badge badge-accent badge-xs font-bold shrink-0">INCÓGNITA</span>
+                  } @else if (isFieldInvalid('P')) {
+                    <span class="badge badge-error badge-xs font-bold shrink-0">
+                      {{ pValue === null ? 'FALTANTE' : 'REVISAR' }}
+                    </span>
+                  }
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="vdw-p"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    class="input input-sm input-bordered min-w-0 flex-1 bg-base-100 font-mono"
+                    [class.input-error]="isFieldInvalid('P')"
+                    [disabled]="unknown() === 'P'"
+                    [placeholder]="unknown() === 'P' ? 'A calcular' : 'Ej. 15'"
+                    [(ngModel)]="pValue"
+                    (ngModelChange)="onFieldInput('P')"
+                  />
+                  <select
+                    aria-label="Unidad de P"
+                    class="select select-sm select-bordered bg-base-100 w-20 sm:w-24 shrink-0 font-mono"
+                    [(ngModel)]="pUnit"
+                    (ngModelChange)="onUnitChange()"
+                  >
+                    @for (u of converter.pressureUnits; track u.value) {
+                      <option [value]="u.value">{{ u.symbol }}</option>
+                    }
+                  </select>
+                </div>
+                @if (isFieldInvalid('P')) {
+                  <p class="text-[11px] text-error font-semibold mt-1.5">
+                    {{ pValue === null ? 'Dato faltante: ingresa la presión.' : 'Ingresa una presión mayor a 0.' }}
+                  </p>
+                }
+              </div>
+
+              <!-- Volumen V -->
+              <div
+                class="rounded-lg p-3 border transition-colors"
+                [class.bg-error/15]="isFieldInvalid('V')"
+                [class.border-error]="isFieldInvalid('V')"
+                [class.bg-accent/10]="!isFieldInvalid('V') && unknown() === 'V'"
+                [class.border-accent]="!isFieldInvalid('V') && unknown() === 'V'"
+                [class.bg-base-200/70]="!isFieldInvalid('V') && unknown() !== 'V'"
+                [class.border-base-300]="!isFieldInvalid('V') && unknown() !== 'V'"
+              >
+                <label for="vdw-v" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                  <span>Volumen (V)</span>
+                  @if (unknown() === 'V') {
+                    <span class="badge badge-accent badge-xs font-bold shrink-0">INCÓGNITA</span>
+                  } @else if (isFieldInvalid('V')) {
+                    <span class="badge badge-error badge-xs font-bold shrink-0">
+                      {{ vValue === null ? 'FALTANTE' : 'REVISAR' }}
+                    </span>
+                  }
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="vdw-v"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    class="input input-sm input-bordered min-w-0 flex-1 bg-base-100 font-mono"
+                    [class.input-error]="isFieldInvalid('V')"
+                    [disabled]="unknown() === 'V'"
+                    [placeholder]="unknown() === 'V' ? 'Newton-Raphson' : 'Ej. 4.6'"
+                    [(ngModel)]="vValue"
+                    (ngModelChange)="onFieldInput('V')"
+                  />
+                  <select
+                    aria-label="Unidad de V"
+                    class="select select-sm select-bordered bg-base-100 w-20 sm:w-24 shrink-0 font-mono"
+                    [(ngModel)]="vUnit"
+                    (ngModelChange)="onUnitChange()"
+                  >
+                    @for (u of converter.volumeUnits; track u.value) {
+                      <option [value]="u.value">{{ u.symbol }}</option>
+                    }
+                  </select>
+                </div>
+                @if (isFieldInvalid('V')) {
+                  <p class="text-[11px] text-error font-semibold mt-1.5">
+                    {{ vValue === null ? 'Dato faltante: ingresa el volumen.' : 'El volumen debe ser mayor al covolumen n·b.' }}
+                  </p>
+                }
+              </div>
+
+              <!-- Moles n -->
+              <div
+                class="rounded-lg p-3 border transition-colors"
+                [class.bg-error/15]="isFieldInvalid('n')"
+                [class.border-error]="isFieldInvalid('n')"
+                [class.bg-accent/10]="!isFieldInvalid('n') && unknown() === 'n'"
+                [class.border-accent]="!isFieldInvalid('n') && unknown() === 'n'"
+                [class.bg-base-200/70]="!isFieldInvalid('n') && unknown() !== 'n'"
+                [class.border-base-300]="!isFieldInvalid('n') && unknown() !== 'n'"
+              >
+                <label for="vdw-n" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                  <span>Cantidad de sustancia (n)</span>
+                  @if (unknown() === 'n') {
+                    <span class="badge badge-accent badge-xs font-bold shrink-0">INCÓGNITA</span>
+                  } @else if (isFieldInvalid('n')) {
+                    <span class="badge badge-error badge-xs font-bold shrink-0">
+                      {{ nValue === null ? 'FALTANTE' : 'REVISAR' }}
+                    </span>
+                  }
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="vdw-n"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    class="input input-sm input-bordered min-w-0 flex-1 bg-base-100 font-mono"
+                    [class.input-error]="isFieldInvalid('n')"
+                    [disabled]="unknown() === 'n'"
+                    [placeholder]="unknown() === 'n' ? 'Newton-Raphson' : 'Ej. 3.0'"
+                    [(ngModel)]="nValue"
+                    (ngModelChange)="onFieldInput('n')"
+                  />
+                  <select
+                    aria-label="Unidad de n"
+                    class="select select-sm select-bordered bg-base-100 w-20 sm:w-24 shrink-0 font-mono"
+                    [(ngModel)]="nUnit"
+                    (ngModelChange)="onUnitChange()"
+                  >
+                    @for (u of converter.amountUnits; track u.value) {
+                      <option [value]="u.value">{{ u.symbol }}</option>
+                    }
+                  </select>
+                </div>
+                @if (isFieldInvalid('n')) {
+                  <p class="text-[11px] text-error font-semibold mt-1.5">
+                    {{ nValue === null ? 'Dato faltante: ingresa los moles.' : 'Ingresa una cantidad mayor a 0.' }}
+                  </p>
+                }
+              </div>
+
+              <!-- Temperatura T -->
+              <div
+                class="rounded-lg p-3 border transition-colors"
+                [class.bg-error/15]="isFieldInvalid('T')"
+                [class.border-error]="isFieldInvalid('T')"
+                [class.bg-accent/10]="!isFieldInvalid('T') && unknown() === 'T'"
+                [class.border-accent]="!isFieldInvalid('T') && unknown() === 'T'"
+                [class.bg-base-200/70]="!isFieldInvalid('T') && unknown() !== 'T'"
+                [class.border-base-300]="!isFieldInvalid('T') && unknown() !== 'T'"
+              >
+                <label for="vdw-t" class="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                  <span>Temperatura (T)</span>
+                  @if (unknown() === 'T') {
+                    <span class="badge badge-accent badge-xs font-bold shrink-0">INCÓGNITA</span>
+                  } @else if (isFieldInvalid('T')) {
+                    <span class="badge badge-error badge-xs font-bold shrink-0">
+                      {{ tValue === null ? 'FALTANTE' : 'REVISAR' }}
+                    </span>
+                  }
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="vdw-t"
+                    type="number"
+                    step="any"
+                    inputmode="decimal"
+                    class="input input-sm input-bordered min-w-0 flex-1 bg-base-100 font-mono"
+                    [class.input-error]="isFieldInvalid('T')"
+                    [disabled]="unknown() === 'T'"
+                    [placeholder]="unknown() === 'T' ? 'A calcular' : 'Ej. 300'"
+                    [(ngModel)]="tValue"
+                    (ngModelChange)="onFieldInput('T')"
+                  />
+                  <select
+                    aria-label="Unidad de T"
+                    class="select select-sm select-bordered bg-base-100 w-20 sm:w-24 shrink-0 font-mono"
+                    [(ngModel)]="tUnit"
+                    (ngModelChange)="onUnitChange()"
+                  >
+                    @for (u of converter.temperatureUnits; track u.value) {
+                      <option [value]="u.value">{{ u.symbol }}</option>
+                    }
+                  </select>
+                </div>
+                @if (isFieldInvalid('T')) {
+                  <p class="text-[11px] text-error font-semibold mt-1.5">
+                    {{ tValue === null ? 'Dato faltante: ingresa la temperatura.' : 'La temperatura debe ser mayor a 0 K.' }}
+                  </p>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:flex gap-2.5 pt-1">
+            <button
+              type="button"
+              (click)="calculate()"
+              class="btn btn-primary btn-sm sm:btn-md col-span-2 sm:flex-1 font-bold"
+            >
+              Calcular {{ unknown() }}
+            </button>
+            <button type="button" (click)="loadExample()" class="btn btn-accent btn-outline btn-sm sm:btn-md font-semibold">
+              Ejemplo
+            </button>
+            <button
+              type="button"
+              (click)="clear()"
+              class="btn btn-secondary btn-outline btn-sm sm:btn-md font-semibold"
+            >
+              Limpiar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      @if (result()?.ok) {
+        <app-calculation-steps [result]="result()!" />
+        @if (result()!.simulation; as sim) {
+          <app-gas-simulator [simulation]="sim" />
+        }
+      }
+    </div>
+  </main>
+
+  <app-scroll-indicator
+    [container]="scrollContainer"
+    [label]="result()?.ok ? 'Ver resultados abajo' : 'Desliza hacia abajo'"
+  />
+  <app-error-alert
+    [message]="errorMessage()"
+    [buttonLabel]="invalidField() ? 'Ir al campo' : 'Entendido'"
+    (dismiss)="dismissError(scrollContainer)"
+  />
+</div>

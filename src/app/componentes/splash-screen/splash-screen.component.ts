@@ -17,12 +17,12 @@ export class SplashScreenComponent implements OnInit {
   ngOnInit(): void {
     const fadeTimer = window.setTimeout(() => {
       this.fadingOut.set(true);
-    }, 1500);
+    }, 3000);
 
     const hideTimer = window.setTimeout(() => {
       this.hidden.set(true);
       this.finished.emit();
-    }, 2000);
+    }, 3500);
 
     this.destroyRef.onDestroy(() => {
       clearTimeout(fadeTimer);

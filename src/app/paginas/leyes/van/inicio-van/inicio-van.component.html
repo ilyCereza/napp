@@ -15,7 +15,9 @@
         </div>
       </header>
 
-      <app-law-theory [theory]="theory" (loadExample)="loadExample()" />
+      <app-law-theory [theory]="theory" />
+
+      <app-law-example [theory]="theory" (loadExample)="loadExample()" />
 
       <!-- Paso 1: Selección de gas real y constantes a, b -->
       <section class="card bg-base-100 border border-primary/30 shadow-sm">
@@ -173,7 +175,7 @@
           <div class="flex flex-col gap-3 pt-1">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 pb-1.5">
               <div class="flex items-center gap-2">
-                <span class="badge badge-accent badge-sm font-bold">PASO 3</span>
+                <span class="badge badge-primary badge-sm font-bold">PASO 3</span>
                 <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-primary">
                   Datos termodinámicos
                 </h2>
@@ -397,16 +399,13 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex gap-2.5 pt-1">
+          <div class="flex gap-2.5 pt-1">
             <button
               type="button"
               (click)="calculate()"
-              class="btn btn-primary btn-sm sm:btn-md col-span-2 sm:flex-1 font-bold"
+              class="btn btn-primary btn-sm sm:btn-md flex-1 font-bold"
             >
               Calcular {{ unknown() }}
-            </button>
-            <button type="button" (click)="loadExample()" class="btn btn-accent btn-outline btn-sm sm:btn-md font-semibold">
-              Ejemplo
             </button>
             <button
               type="button"

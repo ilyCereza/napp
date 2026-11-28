@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CalculationStepsComponent } from '../../../../componentes/calculation-steps/calculation-steps.component';
 import { ErrorAlertComponent } from '../../../../componentes/error-alert/error-alert.component';
 import { GasSimulatorComponent } from '../../../../componentes/gas-simulator/gas-simulator.component';
+import { LawExampleComponent } from '../../../../componentes/law-example/law-example.component';
 import { LawTheoryComponent } from '../../../../componentes/law-theory/law-theory.component';
 import { ScrollIndicatorComponent } from '../../../../componentes/scroll-indicator/scroll-indicator.component';
 import {
@@ -23,6 +24,7 @@ import { focusFieldById } from '../../../../utils/focus-field.util';
   imports: [
     FormsModule,
     LawTheoryComponent,
+    LawExampleComponent,
     CalculationStepsComponent,
     GasSimulatorComponent,
     ScrollIndicatorComponent,

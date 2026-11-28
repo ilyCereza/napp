@@ -1,0 +1,32 @@
+<section class="card bg-base-100 border border-accent/35 shadow-sm">
+  <div class="card-body p-4 sm:p-5 gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="badge badge-accent badge-sm font-bold">EJEMPLO</span>
+        <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-accent">
+          Caso práctico guiado
+        </h2>
+      </div>
+    </div>
+
+    <p class="text-xs text-base-content/75 leading-relaxed">
+      ¿Quieres ver cómo se resuelve un ejercicio completo de esta ley? Carga este problema de prueba para llenar los datos automáticamente:
+    </p>
+
+    <div class="rounded-lg bg-base-200/80 p-3 border border-base-300">
+      <p class="text-xs sm:text-sm text-base-content/90 italic leading-relaxed">
+        "{{ theory().exampleStatement }}"
+      </p>
+    </div>
+
+    <div class="pt-0.5">
+      <button
+        type="button"
+        (click)="onLoadExample()"
+        class="btn btn-accent btn-sm sm:btn-md w-full sm:w-auto font-bold"
+      >
+        Ver ejemplo resuelto
+      </button>
+    </div>
+  </div>
+</section>

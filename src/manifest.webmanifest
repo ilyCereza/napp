@@ -1,6 +1,6 @@
 {
-  "name": "GasLab — Leyes de los Gases",
-  "short_name": "GasLab",
+  "name": "Nao's Lab — Leyes de los Gases",
+  "short_name": "Nao's Lab",
   "description": "Calculadora y simulador móvil de leyes de los gases ideales y gases reales (Van der Waals).",
   "start_url": "/",
   "display": "standalone",

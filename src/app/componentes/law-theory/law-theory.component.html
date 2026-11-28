@@ -1,9 +1,9 @@
 <section class="collapse collapse-arrow bg-base-100 border border-primary/25 shadow-sm">
-  <input type="checkbox" aria-label="Desplegar teoría y ejemplo" />
+  <input type="checkbox" aria-label="Desplegar teoría y aplicaciones" />
   <div class="collapse-title flex items-center justify-between gap-2 pr-10 py-3">
     <div class="flex items-center gap-2">
-      <span class="badge badge-accent badge-sm font-bold">TEORÍA</span>
-      <span class="font-semibold text-sm sm:text-base">Fundamento, aplicaciones y ejemplo</span>
+      <span class="badge badge-primary badge-sm font-bold">TEORÍA</span>
+      <span class="font-semibold text-sm sm:text-base">Fundamento y aplicaciones</span>
     </div>
   </div>
   <div class="collapse-content space-y-3 text-sm leading-relaxed">
@@ -28,22 +28,6 @@
           <li>{{ app }}</li>
         }
       </ul>
-    </div>
-
-    <div class="rounded-lg bg-base-200 p-3 border border-accent/30 space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs uppercase tracking-wider text-accent font-semibold">Ejemplo guiado</span>
-      </div>
-      <p class="text-xs sm:text-sm text-base-content/90 italic">
-        "{{ theory().exampleStatement }}"
-      </p>
-      <button
-        type="button"
-        (click)="onLoadExample()"
-        class="btn btn-accent btn-sm w-full sm:w-auto font-semibold"
-      >
-        Cargar ejemplo y calcular
-      </button>
     </div>
   </div>
 </section>
